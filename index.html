@@ -1,39 +1,100 @@
 <!doctype html>
-<html lang="nl"><head>
+<html lang="nl">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1424"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1424"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Stronger Fitness</title>
 <style>
-:root{color-scheme:dark;--bg:#08111f;--panel:#13243a;--blue:#65b4ff;--lime:#b8f36b;--muted:#a8b8cb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#1b3b60,transparent 38%),var(--bg);color:#f4f7fc;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:520px;margin:auto;padding:28px 18px 50px}.brand{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:800}
-h1{font-size:36px;line-height:1.08;margin:16px 0 8px}.muted{color:var(--muted);line-height:1.5}
-.hero,.exercise{background:var(--panel);border:1px solid #29425e;border-radius:22px;padding:18px;margin:18px 0}
-.hero{background:linear-gradient(135deg,#1b3c61,#13243a)}.tag{color:var(--lime);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-h2{margin:9px 0;font-size:23px}.exercise h3{margin:0 0 6px}.exercise p{color:var(--muted);line-height:1.5}
-button{width:100%;border:0;border-radius:14px;padding:15px;background:var(--blue);color:#071321;font-weight:800;font-size:16px;margin-top:12px}
-button.secondary{background:#263c56;color:white;border:1px solid #3c5877}
-.row{display:flex;justify-content:space-between;gap:10px}.stat{background:#0b1a2c;padding:12px;border-radius:14px;flex:1}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
-#session{display:none}.timer{text-align:center;font-size:38px;font-weight:800;margin:20px}.steps{line-height:1.6;color:#d5dfeb;padding-left:22px}
-</style></head><body><main>
-<div class="brand">STRONGER · PERSONAL TRAINING</div>
-<section id="home"><h1>Kleine stappen.<br>Sterker worden.</h1><p class="muted">Een haalbare start met lichaamsgewicht en lichte dumbbells.</p>
-<div class="hero"><div class="tag">Training van vandaag</div><h2>Core & Full Body</h2><p class="muted">Rustig opbouwen · ongeveer 15 minuten · zonder bench</p>
-<div class="row"><div class="stat"><b>3</b><span>oefeningen</span></div><div class="stat"><b>15 min</b><span>richttijd</span></div></div><button onclick="start()">Start training</button></div>
-<div class="exercise"><h3>01 · Dead bug</h3><p>Core en stabiliteit · 2 sets van 6 per kant</p><p>Op je rug, armen omhoog en knieën boven je heupen. Beweeg langzaam één arm en het tegenovergestelde been. Houd je romp rustig.</p></div>
-<div class="exercise"><h3>02 · Dumbbell floor press</h3><p>Borst · 2 sets van 8 herhalingen</p><p>Lig op de vloer met gebogen knieën. Duw lichte dumbbells gecontroleerd omhoog en laat rustig zakken.</p></div>
-<div class="exercise"><h3>03 · Suitcase march</h3><p>Core en houding · 2 sets van 30 seconden per kant</p><p>Houd één lichte dumbbell naast je dij. Blijf rechtop en stap rustig ter plaatse. Wissel van hand.</p></div>
-<p class="muted">Kies lichte gewichten en beweeg gecontroleerd. Stop bij pijn of ongewone klachten. Dit is een eerste prototype, geen medisch trainingsadvies.</p>
+:root{--bg:#08111f;--panel:#11223a;--panel2:#183453;--text:#f4f7ff;--muted:#a9bad0;--blue:#62b1ff;--lime:#baf477;--line:#294563}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#1c3d61 0,transparent 38%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:560px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(30px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.brand{font-size:12px;letter-spacing:2px;font-weight:900;color:var(--blue)}.pill,.tag{border:1px solid #496987;border-radius:99px;padding:6px 10px;color:var(--lime);font-size:11px}
+.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--lime);font-weight:900;text-transform:uppercase}h1{font-size:34px;line-height:1.05;margin:8px 0}.muted{color:var(--muted);line-height:1.5}
+.hero{background:linear-gradient(140deg,#1b3c60,#10243c);border:1px solid #355779;border-radius:24px;padding:20px;margin:20px 0}
+.hero h2{font-size:25px;margin:8px 0}.stats{display:flex;gap:10px;margin:15px 0}.stat{flex:1;background:#0c1b2d;border-radius:14px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:850;background:var(--blue);color:#071321;margin-top:10px;cursor:pointer}
+button.secondary{background:#1d334e;border:1px solid #3c5b7a;color:var(--text)}button:disabled{opacity:.45}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px}.sectionhead h3{font-size:18px;margin:0}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px 0}
+.art{height:150px;border-radius:15px;background:linear-gradient(145deg,#1c3a59,#0b1a2c);display:grid;place-items:center;margin-bottom:13px;overflow:hidden}
+.art svg{width:100%;height:100%}.exercise h3{margin:7px 0}.dose{font-size:12px;color:var(--lime);margin:5px 0 9px}.steps{padding-left:20px;color:#d0dbea;font-size:14px;line-height:1.55}.steps li{padding:2px 0}
+#session{display:none}.timer{font-size:38px;font-weight:900;text-align:center;margin:18px}.bar{height:6px;border-radius:8px;background:#2a4058;overflow:hidden}.bar span{display:block;height:100%;background:var(--lime);width:0}
+.notice{font-size:12px;line-height:1.5;color:var(--muted);padding:12px 14px;background:#101e30;border-radius:14px;margin-top:18px}
+footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
+</style></head>
+<body><main class="app">
+<header><div class="brand">STRONGER · PERSONAL TRAINING</div><div class="pill">JOUW TEMPO</div></header>
+<section id="home">
+<div class="eyebrow">KLEINE STAPPEN. STERKER WORDEN.</div>
+<h1>Jouw training<br>voor vandaag.</h1>
+<p class="muted">Elke dag een andere korte combinatie van core en dumbbells. Met tekeningen bij elke oefening.</p>
+<div class="hero"><div class="eyebrow" id="daylabel">DAGTRAINING</div><h2 id="title">Core & kracht</h2><p class="muted" id="summary">Rustig opbouwen · ongeveer 12 minuten</p>
+<div class="stats"><div class="stat"><b id="count">3</b><span>oefeningen</span></div><div class="stat"><b>10–15 min</b><span>richttijd</span></div></div>
+<button onclick="begin()">Start training →</button></div>
+<div class="sectionhead"><h3>Oefeningen van vandaag</h3><span class="muted" id="date"></span></div>
+<div id="list"></div>
+<div class="notice"><b>Veilig trainen:</b> begin licht en beweeg rustig. Stop bij pijn, tintelingen, duizeligheid of ongebruikelijke klachten. Forceer geen beweging en sla een oefening over als die niet goed voelt. Dit is een algemene trainingshulp, geen medisch behandelplan.</div>
 </section>
-<section id="session"><button class="secondary" onclick="home()">← Overzicht</button><div class="tag">Training</div><h2 id="name"></h2><p class="muted" id="dose"></p><ol class="steps" id="steps"></ol><div class="timer" id="timer">00:45</div><button onclick="next()" id="next">Volgende oefening</button></section>
-</main><script>
-const data=[
-["Dead bug","2 sets · 6 per kant",["Ga op je rug liggen met armen omhoog en knieën boven je heupen.","Span je buik licht aan en adem rustig door.","Strek langzaam één arm en het tegenovergestelde been.","Keer terug en wissel. Maak de beweging kleiner als je rug hol trekt."],45],
-["Dumbbell floor press","2 sets · 8 herhalingen",["Ga op je rug liggen met gebogen knieën en lichte dumbbells.","Houd je polsen recht en ellebogen dicht bij de vloer.","Duw de gewichten gecontroleerd omhoog.","Laat langzaam zakken."],60],
-["Suitcase march","2 sets · 30 seconden per kant",["Sta rechtop met één lichte dumbbell naast je dij.","Houd je romp recht en leun niet naar één kant.","Til afwisselend je knieën in een rustig tempo.","Wissel na 30 seconden van hand."],45]];
-let i=0,t=45,clock;
-function draw(){document.getElementById("name").textContent=(i+1)+" / 3 · "+data[i][0];document.getElementById("dose").textContent=data[i][1];document.getElementById("steps").innerHTML=data[i][2].map(x=>"<li>"+x+"</li>").join("");t=data[i][3];document.getElementById("timer").textContent="00:"+String(t).padStart(2,"0");document.getElementById("next").textContent=i===2?"Afronden":"Volgende oefening"}
-function start(){i=0;document.getElementById("home").style.display="none";document.getElementById("session").style.display="block";draw();clearInterval(clock);clock=setInterval(()=>{if(t>0){t--;document.getElementById("timer").textContent="00:"+String(t).padStart(2,"0")}},1000)}
-function next(){if(i<2){i++;draw()}else{clearInterval(clock);document.getElementById("name").textContent="Mooi gewerkt!";document.getElementById("dose").textContent="Je voorbeeldtraining is afgerond.";document.getElementById("steps").innerHTML="<li>Neem rustig de tijd om te herstellen.</li>";document.getElementById("timer").textContent="✓";document.getElementById("next").textContent="Terug naar overzicht";document.getElementById("next").onclick=home}}
-function home(){clearInterval(clock);document.getElementById("session").style.display="none";document.getElementById("home").style.display="block";document.getElementById("next").onclick=next}
+<section id="session">
+<button class="secondary" onclick="home()">← Overzicht</button>
+<div class="eyebrow">TRAINING VAN VANDAAG</div><h1>Rustig en gecontroleerd.</h1>
+<div class="bar"><span id="progress"></span></div><div id="current"></div>
+<div class="timer" id="clock">00:40</div>
+<button id="next" onclick="advance()">Volgende oefening</button>
+<button class="secondary" onclick="pauseTimer()">Pauzeer timer</button>
+</section>
+<footer>STRONGER · TRAIN OP JE EIGEN TEMPO</footer>
+</main>
+<script>
+const library=[
+{id:"deadbug",name:"Dead bug",kind:"Core · lichaamsgewicht",dose:"2 sets · 5 rustige herhalingen per kant",seconds:40,art:"floor",steps:["Ga op je rug liggen. Breng je armen omhoog en houd je knieën gebogen boven je heupen.","Span je buik licht aan en adem door.","Beweeg één arm en het tegenovergestelde been langzaam van je af.","Keer terug en wissel. Houd de beweging klein en comfortabel."]},
+{id:"bridge",name:"Glute bridge",kind:"Heupen · lichaamsgewicht",dose:"2 sets · 8 herhalingen",seconds:40,art:"bridge",steps:["Ga op je rug liggen met gebogen knieën en voeten op heupbreedte.","Span je buik en bilspieren licht aan.","Duw je heupen rustig omhoog tot je romp comfortabel één lijn vormt.","Laat langzaam zakken. Niet hol trekken in je onderrug."]},
+{id:"bird",name:"Bird dog",kind:"Core · stabiliteit",dose:"2 sets · 5 per kant",seconds:45,art:"bird",steps:["Start op handen en knieën, met handen onder je schouders.","Houd je rug rustig en je buik licht aangespannen.","Schuif één been naar achter; als dat goed voelt, strek ook de andere arm.","Breng terug en wissel. Houd je bekken zo stil mogelijk."]},
+{id:"row",name:"Dumbbell row",kind:"Rug · lichte dumbbell",dose:"2 sets · 8 per arm",seconds:50,art:"row",steps:["Steun met één hand op een stevige stoel of tafel.","Houd je rug lang en stabiel; buig licht vanuit je heupen.","Trek de lichte dumbbell naar je heup, elleboog dicht langs je zij.","Laat gecontroleerd zakken en wissel van arm."]},
+{id:"press",name:"Dumbbell floor press",kind:"Borst · dumbbells",dose:"2 sets · 8 herhalingen",seconds:50,art:"press",steps:["Ga op je rug liggen met gebogen knieën en lichte dumbbells.","Houd je polsen recht en je bovenarmen dicht bij de vloer.","Duw de gewichten rustig omhoog zonder je schouders op te trekken.","Laat gecontroleerd zakken tot je bovenarmen de vloer zacht raken."]},
+{id:"march",name:"Suitcase march",kind:"Core · één dumbbell",dose:"2 rondes · 20 seconden per kant",seconds:45,art:"stand",steps:["Sta rechtop met een lichte dumbbell naast één dij.","Houd je romp recht en kijk vooruit.","Stap rustig ter plaatse zonder naar de gewichtszijde te leunen.","Zet het gewicht neer en wissel van hand."]},
+{id:"heel",name:"Heel slides",kind:"Core · lichaamsgewicht",dose:"2 sets · 6 per kant",seconds:40,art:"floor",steps:["Ga op je rug liggen met beide knieën gebogen en voeten op de vloer.","Span je buik zacht aan; blijf normaal ademen.","Schuif één hiel langzaam van je af en terug.","Houd je bekken rustig. Maak de schuifbeweging kleiner indien nodig."]},
+{id:"curl",name:"Biceps curl",kind:"Armen · dumbbells",dose:"2 sets · 10 herhalingen",seconds:45,art:"curl",steps:["Sta rechtop met een lichte dumbbell in elke hand.","Houd je ellebogen dicht bij je zij en je schouders ontspannen.","Buig je ellebogen en breng de gewichten rustig omhoog.","Laat langzaam zakken zonder met je rug mee te bewegen."]},
+{id:"fallout",name:"Knee fallouts",kind:"Core · lichaamsgewicht",dose:"2 sets · 6 per kant",seconds:40,art:"floor",steps:["Ga op je rug liggen met gebogen knieën en voeten op de vloer.","Span je buik licht aan en houd je bekken stil.","Laat één knie langzaam een klein stukje naar buiten zakken.","Breng terug en wissel. Beweeg alleen binnen een comfortabele range."]},
+{id:"wall",name:"Wall push-up",kind:"Borst · lichaamsgewicht",dose:"2 sets · 8 herhalingen",seconds:45,art:"wall",steps:["Plaats je handen op schouderhoogte tegen een muur.","Zet je voeten iets naar achter en houd je lichaam recht.","Buig je ellebogen en breng je borst rustig naar de muur.","Duw terug. Houd je buik licht aangespannen."]},
+{id:"hold",name:"Suitcase hold",kind:"Core · één dumbbell",dose:"2 rondes · 20 seconden per kant",seconds:40,art:"stand",steps:["Sta rechtop met een lichte dumbbell naast je lichaam.","Laat je schouder ontspannen en houd je romp recht.","Blijf rustig ademen en voorkom dat je naar één kant helt.","Zet neer en wissel van hand."]},
+{id:"sit",name:"Seated dumbbell press",kind:"Schouders · lichte dumbbells",dose:"2 sets · 8 herhalingen",seconds:45,art:"press",steps:["Ga stevig op een stoel zitten, voeten plat op de vloer.","Houd lichte dumbbells op schouderhoogte; span je buik zacht aan.","Duw de gewichten alleen zo hoog als comfortabel voelt.","Laat langzaam zakken. Stop als je rug hol trekt of pijn voelt."]}
+];
+const plans=[
+{title:"Core & stabiliteit",ids:["deadbug","row","bridge"]},
+{title:"Rug, armen & romp",ids:["bird","curl","hold"]},
+{title:"Borst & core",ids:["press","heel","wall"]},
+{title:"Heupen & houding",ids:["bridge","row","fallout"]},
+{title:"Core & controle",ids:["bird","march","deadbug"]},
+{title:"Lichte kracht",ids:["wall","curl","heel"]},
+{title:"Stabiliteit & dumbbells",ids:["fallout","press","hold"]}
+];
+function dayNumber(){const d=new Date();const start=new Date(d.getFullYear(),0,0);return Math.floor((d-start)/86400000)}
+const day=dayNumber(),plan=plans[day%plans.length],today=plan.ids.map(id=>library.find(e=>e.id===id));
+const dateText=new Intl.DateTimeFormat("nl-BE",{day:"numeric",month:"long"}).format(new Date());
+document.getElementById("title").textContent=plan.title;
+document.getElementById("daylabel").textContent="DAG "+((day%7)+1)+" · "+dateText.toUpperCase();
+document.getElementById("date").textContent=dateText;
+document.getElementById("summary").textContent="Rustig opbouwen · 3 oefeningen · ongeveer 10–15 minuten";
+function drawing(kind){
+const s='stroke="#c5e8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+const base='<path d="M12 130H288" stroke="#46617e" stroke-width="3"/>';
+if(kind==="floor")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="72" cy="91" r="9" fill="#62b1ff"/><path d="M82 91L145 91L177 72M145 91L183 108M177 72L195 45M177 72L218 58M145 91L128 61M128 61L111 43" '+s+'/><path d="M145 91L128 117" '+s+'/><path d="M32 137H265" stroke="#baf477" stroke-width="2" stroke-dasharray="5 7"/></svg>';
+if(kind==="bridge")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="62" cy="106" r="9" fill="#62b1ff"/><path d="M72 106L116 106L164 62L207 62L235 103" '+s+'/><path d="M164 62L181 107M207 62L221 39" '+s+'/><path d="M116 106L102 129M235 103L245 129" '+s+'/><path d="M130 48L164 28" stroke="#baf477" stroke-width="3" stroke-linecap="round"/></svg>';
+if(kind==="bird")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="104" cy="45" r="9" fill="#62b1ff"/><path d="M113 52L158 72L205 72L232 48M158 72L132 105M205 72L221 109M158 72L186 35M158 72L116 93" '+s+'/><path d="M186 35L215 23" stroke="#baf477" stroke-width="4" stroke-linecap="round"/><path d="M50 130H255" stroke="#46617e" stroke-width="2" stroke-dasharray="4 6"/></svg>';
+if(kind==="row")return '<svg viewBox="0 0 300 150">'+base+'<path d="M88 121L122 72L190 72L218 121M122 72L145 37" '+s+'/><circle cx="145" cy="28" r="9" fill="#62b1ff"/><path d="M122 72L88 91L69 115M190 72L218 45" '+s+'/><path d="M209 39L226 52M214 33L231 46" stroke="#baf477" stroke-width="5" stroke-linecap="round"/><path d="M55 130H246" stroke="#46617e" stroke-width="3"/></svg>';
+if(kind==="press")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="82" cy="105" r="9" fill="#62b1ff"/><path d="M92 105L155 105L202 105M155 105L137 130M202 105L220 130M155 105L155 54M202 105L202 54" '+s+'/><path d="M143 45H167M190 45H214" stroke="#baf477" stroke-width="7" stroke-linecap="round"/><path d="M42 137H260" stroke="#46617e" stroke-width="3"/></svg>';
+if(kind==="curl")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="150" cy="31" r="10" fill="#62b1ff"/><path d="M150 42L150 93M150 56L112 82L105 108M150 56L188 82L195 108M150 93L128 130M150 93L172 130" '+s+'/><path d="M100 101L110 101M190 101L200 101" stroke="#baf477" stroke-width="7" stroke-linecap="round"/><path d="M92 130H208" stroke="#46617e" stroke-width="3"/></svg>';
+if(kind==="wall")return '<svg viewBox="0 0 300 150"><path d="M250 15V135" stroke="#baf477" stroke-width="5"/><circle cx="112" cy="37" r="9" fill="#62b1ff"/><path d="M119 45L159 73L195 73L237 65M159 73L136 120M195 73L218 119M237 65L250 60" '+s+'/><path d="M28 130H272" stroke="#46617e" stroke-width="3"/></svg>';
+return '<svg viewBox="0 0 300 150">'+base+'<circle cx="150" cy="30" r="10" fill="#62b1ff"/><path d="M150 41L150 91M150 54L112 76L112 103M150 54L188 76L188 103M150 91L130 130M150 91L170 130" '+s+'/><rect x="92" y="95" width="18" height="25" rx="4" fill="#baf477"/><path d="M92 108H83M110 108H119" stroke="#baf477" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function card(e,i){return '<article class="exercise"><div class="art">'+drawing(e.art)+'</div><span class="tag">'+String(i+1).padStart(2,"0")+' · '+e.kind+'</span><h3>'+e.name+'</h3><div class="dose">'+e.dose+'</div><ol class="steps">'+e.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol></article>'}
+document.getElementById("list").innerHTML=today.map(card).join("");
+let pos=0,left=40,tick=null;
+function begin(){pos=0;document.getElementById("home").style.display="none";document.getElementById("session").style.display="block";showCurrent()}
+function showCurrent(){const e=today[pos];left=e.seconds;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0");document.getElementById("current").innerHTML=card(e,pos);document.getElementById("progress").style.width=(pos/today.length*100)+"%";document.getElementById("next").textContent=pos===today.length-1?"Training afronden":"Volgende oefening";clearInterval(tick);tick=setInterval(function(){if(left>0){left--;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0")}else{clearInterval(tick)}},1000)}
+function advance(){if(pos<today.length-1){pos++;showCurrent()}else{clearInterval(tick);document.getElementById("current").innerHTML='<article class="exercise"><h2>Training afgerond!</h2><p>Goed gewerkt. Neem rustig herstel en noteer hoe je je voelt.</p></article>';document.getElementById("clock").textContent="✓";document.getElementById("next").textContent="Terug naar vandaag";document.getElementById("next").onclick=home}}
+function pauseTimer(){clearInterval(tick);document.getElementById("clock").textContent="Gepauzeerd"}
+function home(){clearInterval(tick);document.getElementById("session").style.display="none";document.getElementById("home").style.display="block";document.getElementById("next").onclick=advance}
 </script></body></html>

@@ -32,7 +32,23 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 <div class="stats"><div class="stat"><b id="count">3</b><span>oefeningen</span></div><div class="stat"><b>10–15 min</b><span>richttijd</span></div></div>
 <button onclick="begin()">Start training →</button></div>
 <div class="sectionhead"><h3>Oefeningen van vandaag</h3><span class="muted" id="date"></span></div>
-<div id="list"></div>
+<div id="list"></div> 
+<section class="exercise" id="nutrition">
+ <div class="eyebrow">VOEDING · OP JOUW DOEL</div>
+ <h2 style="margin:8px 0">Kies jouw voedingsdoel</h2>
+ <p class="muted">Wissel wanneer je wilt. Geen verboden voedingsmiddelen en geen crashdieet.</p>
+ <div class="stats" style="flex-wrap:wrap">
+  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('loss')">Vetverlies</button>
+  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('gain')">Spieropbouw</button>
+  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('maintain')">Onderhoud</button>
+ </div>
+ <div id="foodplan" class="muscles" aria-live="polite">
+  <b>Vetverlies</b><p>Een klein, haalbaar energietekort. Eet voldoende eiwitten en groenten en behoud normale porties.</p>
+  <p><b>Voorbeeld dag:</b> havermout met yoghurt en fruit · volkorenbrood met ei en rauwkost · kip of tofu met aardappelen en groenten · fruit of yoghurt als tussendoortje.</p>
+  <p><b>Boodschappen:</b> havermout, yoghurt, eieren, volkorenbrood, kip of tofu, aardappelen, seizoensgroenten en fruit.</p>
+ </div>
+ <div class="notice">Dit zijn algemene voorbeelden, geen persoonlijk dieet of medisch voedingsadvies. Porties en energiebehoefte verschillen per persoon. Bij medische aandoeningen, zwangerschap of een voorgeschreven dieet: stem veranderingen af met een arts of diëtist.</div>
+</section>
 <div class="notice"><b>Veilig trainen:</b> begin licht en beweeg rustig. Stop bij pijn, tintelingen, duizeligheid of ongebruikelijke klachten. Forceer geen beweging en sla een oefening over als die niet goed voelt. Dit is een algemene trainingshulp, geen medisch behandelplan.</div>
 </section>
 <section id="session">
@@ -82,6 +98,14 @@ return '<div class="photo '+row+'" role="img" aria-label="Realistische oefenhoud
 }
 function card(e,i){return '<article class="exercise"><div class="art">'+drawing(e.id)+'</div><span class="tag">'+String(i+1).padStart(2,"0")+' · '+e.kind+'</span><h3>'+e.name+'</h3><div class="dose">'+e.dose+'</div><div class="muscles"><b>Getrainde spiergroepen:</b> '+({deadbug:"Buikspieren en diepe rompspieren",bridge:"Bilspieren, hamstrings en buikspieren",bird:"Diepe buikspieren, bilspieren en schouders",row:"Brede rugspier, bovenrug en biceps",press:"Borstspieren, triceps en voorste schouders",march:"Buikspieren, schuine buikspieren en heupstabilisatoren",heel:"Diepe buikspieren en bekkenstabiliteit",curl:"Biceps en onderarmen",fallout:"Schuine buikspieren en diepe buikspieren",wall:"Borstspieren, triceps en schouders",hold:"Schuine buikspieren, diepe buikspieren en grip",sit:"Schouders, triceps en bovenrug"}[e.id]||"Core en stabilisatiespieren")+'</div><ol class="steps">'+e.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol></article>'}
 document.getElementById("list").innerHTML=today.map(card).join("");
+
+const foodPlans={
+ loss:{title:"Vetverlies",focus:"Kies een klein en vol te houden energietekort. Houd eiwitten bij elke hoofdmaaltijd en vul je bord royaal met groenten.",meals:"Ontbijt: havermout met yoghurt en fruit. Lunch: volkorenbrood met ei of kip en rauwkost. Avond: kip, tofu of vis met aardappelen en veel groenten. Tussendoor: fruit of yoghurt.",shop:"Havermout · yoghurt · eieren · volkorenbrood · kip of tofu · aardappelen · seizoensgroenten · fruit."},
+ gain:{title:"Spieropbouw",focus:"Eet voldoende om je trainingen te ondersteunen en neem een eiwitbron bij elke hoofdmaaltijd. Een lichte extra portie kan helpen als je gewicht niet stijgt.",meals:"Ontbijt: yoghurt of kwark met havermout, banaan en noten. Lunch: volkorenwraps met kip, bonen of tofu. Avond: zalm, kip of peulvruchten met rijst en groenten. Tussendoor: melk, yoghurt of een boterham met pindakaas.",shop:"Kwark of yoghurt · havermout · bananen · noten · volkorenwraps · kip, zalm of tofu · bonen · rijst · groenten."},
+ maintain:{title:"Onderhoud",focus:"Eet gevarieerd en stem je porties af op honger, verzadiging en activiteit. Houd een vaste basis aan met eiwitten, vezelrijke koolhydraten, groenten en fruit.",meals:"Ontbijt: volkorenbrood met ei en fruit. Lunch: maaltijdsalade met linzen of tonijn en brood. Avond: aardappelen, groenten en vis, kip of peulvruchten. Tussendoor: fruit, yoghurt of een handje noten.",shop:"Volkorenbrood · eieren · fruit · linzen of tonijn · aardappelen · groenten · vis, kip of peulvruchten · yoghurt · noten."}
+};
+function showFood(key){const p=foodPlans[key];document.getElementById("foodplan").innerHTML="<b>"+p.title+"</b><p>"+p.focus+"</p><p><b>Voorbeeld dag:</b> "+p.meals+"</p><p><b>Boodschappenlijst:</b> "+p.shop+"</p>";}
+
 let pos=0,left=40,tick=null;
 function begin(){pos=0;document.getElementById("home").style.display="none";document.getElementById("session").style.display="block";showCurrent()}
 function showCurrent(){const e=today[pos];left=e.seconds;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0");document.getElementById("current").innerHTML=card(e,pos);document.getElementById("progress").style.width=(pos/today.length*100)+"%";document.getElementById("next").textContent=pos===today.length-1?"Training afronden":"Volgende oefening";clearInterval(tick);tick=setInterval(function(){if(left>0){left--;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0")}else{clearInterval(tick)}},1000)}

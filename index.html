@@ -24,6 +24,7 @@ button:disabled{opacity:.45}
 #session{display:none}.timer{font-size:38px;font-weight:900;text-align:center;margin:18px}.bar{height:6px;border-radius:8px;background:#2a4058;overflow:hidden}.bar span{display:block;height:100%;background:var(--lime);width:0}
 .notice{font-size:12px;line-height:1.5;color:var(--muted);padding:12px 14px;background:#101e30;border-radius:14px;margin-top:18px}
 footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
+#weightDate{display:block;width:100%;min-width:0;max-width:100%;min-height:54px;text-align:left;text-align-last:left;padding:13px 14px;color-scheme:dark;-webkit-appearance:none;appearance:none;border:1px solid var(--line);border-radius:12px;background:#0b1a2c;color:var(--text);font:inherit;margin:6px 0 12px;box-sizing:border-box}
 </style></head>
 <body><main class="app">
 <header><div class="brand">STRONGER · PERSONAL TRAINING</div><div class="pill">JOUW TEMPO</div></header>
@@ -60,7 +61,7 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 <div class="eyebrow">JOUW VOORTGANG</div><h1>Gewicht opvolgen.</h1>
 <p class="muted">Registreer af en toe je gewicht en bekijk de evolutie. Je metingen blijven privé op dit toestel.</p>
 <div class="stats"><div class="stat"><b id="weightLatest">—</b><span>laatste meting (kg)</span></div><div class="stat"><b id="weightDelta">—</b><span>verschil sinds start</span></div></div>
-<div class="exercise recipe-form"><h2>Nieuwe meting</h2><label for="weightDate">Datum</label><input id="weightDate" type="date"><label for="weightValue">Gewicht in kg</label><input id="weightValue" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="Bijvoorbeeld 85,0"><label for="weightNote">Notitie (optioneel)</label><input id="weightNote" maxlength="100" placeholder="Bijvoorbeeld ochtendmeting"><button onclick="addWeight()">Meting bewaren</button></div>
+<div class="exercise recipe-form"><h2>Nieuwe meting</h2><label for="weightDate">Datum · tik om te wijzigen</label><input id="weightDate" type="date"><label for="weightValue">Gewicht in kg</label><input id="weightValue" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="Bijvoorbeeld 85,0"><label for="weightNote">Notitie (optioneel)</label><input id="weightNote" maxlength="100" placeholder="Bijvoorbeeld ochtendmeting"><button onclick="addWeight()">Meting bewaren</button></div>
 <div class="sectionhead"><h3>Gewichtsevolutie</h3></div><div class="exercise"><div id="weightChart" class="muted">Voeg minstens twee metingen toe om je grafiek te zien.</div></div>
 <div class="sectionhead"><h3>Mijn metingen</h3></div><div id="weightList"></div>
 <div class="notice">Weeg bij voorkeur op een vergelijkbaar moment en onder gelijkaardige omstandigheden. Dagelijkse schommelingen zijn normaal; kijk vooral naar de trend. Dit is geen medische beoordeling.</div>

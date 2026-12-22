@@ -17,8 +17,8 @@ button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:15px;f
 button.secondary{background:#1d334e;border:1px solid #3c5b7a;color:var(--text)}button:disabled{opacity:.45}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px}.sectionhead h3{font-size:18px;margin:0}
 .exercise{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px 0}
-.art{height:150px;border-radius:15px;background:linear-gradient(145deg,#1c3a59,#0b1a2c);display:grid;place-items:center;margin-bottom:13px;overflow:hidden}
-.art svg{width:100%;height:100%}.exercise h3{margin:7px 0}.dose{font-size:12px;color:var(--lime);margin:5px 0 9px}.steps{padding-left:20px;color:#d0dbea;font-size:14px;line-height:1.55}.steps li{padding:2px 0}
+.art{height:178px;border-radius:15px;background:linear-gradient(145deg,#1c3a59,#0b1a2c);display:grid;place-items:center;margin-bottom:13px;overflow:hidden}
+.art svg{width:100%;height:100%;display:block}.muscles{font-size:12px;line-height:1.45;color:#d4e4f5;background:#0b1a2b;border:1px solid #294563;border-radius:11px;padding:9px 11px;margin:9px 0 12px}.muscles b{color:#baf477}.exercise h3{margin:7px 0}.dose{font-size:12px;color:var(--lime);margin:5px 0 9px}.steps{padding-left:20px;color:#d0dbea;font-size:14px;line-height:1.55}.steps li{padding:2px 0}
 #session{display:none}.timer{font-size:38px;font-weight:900;text-align:center;margin:18px}.bar{height:6px;border-radius:8px;background:#2a4058;overflow:hidden}.bar span{display:block;height:100%;background:var(--lime);width:0}
 .notice{font-size:12px;line-height:1.5;color:var(--muted);padding:12px 14px;background:#101e30;border-radius:14px;margin-top:18px}
 footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
@@ -77,19 +77,61 @@ document.getElementById("title").textContent=plan.title;
 document.getElementById("daylabel").textContent="DAG "+((day%7)+1)+" · "+dateText.toUpperCase();
 document.getElementById("date").textContent=dateText;
 document.getElementById("summary").textContent="Rustig opbouwen · 3 oefeningen · ongeveer 10–15 minuten";
-function drawing(kind){
-const s='stroke="#c5e8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-const base='<path d="M12 130H288" stroke="#46617e" stroke-width="3"/>';
-if(kind==="floor")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="72" cy="91" r="9" fill="#62b1ff"/><path d="M82 91L145 91L177 72M145 91L183 108M177 72L195 45M177 72L218 58M145 91L128 61M128 61L111 43" '+s+'/><path d="M145 91L128 117" '+s+'/><path d="M32 137H265" stroke="#baf477" stroke-width="2" stroke-dasharray="5 7"/></svg>';
-if(kind==="bridge")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="62" cy="106" r="9" fill="#62b1ff"/><path d="M72 106L116 106L164 62L207 62L235 103" '+s+'/><path d="M164 62L181 107M207 62L221 39" '+s+'/><path d="M116 106L102 129M235 103L245 129" '+s+'/><path d="M130 48L164 28" stroke="#baf477" stroke-width="3" stroke-linecap="round"/></svg>';
-if(kind==="bird")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="104" cy="45" r="9" fill="#62b1ff"/><path d="M113 52L158 72L205 72L232 48M158 72L132 105M205 72L221 109M158 72L186 35M158 72L116 93" '+s+'/><path d="M186 35L215 23" stroke="#baf477" stroke-width="4" stroke-linecap="round"/><path d="M50 130H255" stroke="#46617e" stroke-width="2" stroke-dasharray="4 6"/></svg>';
-if(kind==="row")return '<svg viewBox="0 0 300 150">'+base+'<path d="M88 121L122 72L190 72L218 121M122 72L145 37" '+s+'/><circle cx="145" cy="28" r="9" fill="#62b1ff"/><path d="M122 72L88 91L69 115M190 72L218 45" '+s+'/><path d="M209 39L226 52M214 33L231 46" stroke="#baf477" stroke-width="5" stroke-linecap="round"/><path d="M55 130H246" stroke="#46617e" stroke-width="3"/></svg>';
-if(kind==="press")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="82" cy="105" r="9" fill="#62b1ff"/><path d="M92 105L155 105L202 105M155 105L137 130M202 105L220 130M155 105L155 54M202 105L202 54" '+s+'/><path d="M143 45H167M190 45H214" stroke="#baf477" stroke-width="7" stroke-linecap="round"/><path d="M42 137H260" stroke="#46617e" stroke-width="3"/></svg>';
-if(kind==="curl")return '<svg viewBox="0 0 300 150">'+base+'<circle cx="150" cy="31" r="10" fill="#62b1ff"/><path d="M150 42L150 93M150 56L112 82L105 108M150 56L188 82L195 108M150 93L128 130M150 93L172 130" '+s+'/><path d="M100 101L110 101M190 101L200 101" stroke="#baf477" stroke-width="7" stroke-linecap="round"/><path d="M92 130H208" stroke="#46617e" stroke-width="3"/></svg>';
-if(kind==="wall")return '<svg viewBox="0 0 300 150"><path d="M250 15V135" stroke="#baf477" stroke-width="5"/><circle cx="112" cy="37" r="9" fill="#62b1ff"/><path d="M119 45L159 73L195 73L237 65M159 73L136 120M195 73L218 119M237 65L250 60" '+s+'/><path d="M28 130H272" stroke="#46617e" stroke-width="3"/></svg>';
-return '<svg viewBox="0 0 300 150">'+base+'<circle cx="150" cy="30" r="10" fill="#62b1ff"/><path d="M150 41L150 91M150 54L112 76L112 103M150 54L188 76L188 103M150 91L130 130M150 91L170 130" '+s+'/><rect x="92" y="95" width="18" height="25" rx="4" fill="#baf477"/><path d="M92 108H83M110 108H119" stroke="#baf477" stroke-width="4" stroke-linecap="round"/></svg>';
+function drawing(id){
+const blue="#62b1ff",orange="#ff744d",pale="#d6e9fa",lime="#baf477";
+const lying=["deadbug","heel","fallout","bridge","press"].includes(id);
+const upper=["press","row","curl","wall","sit"].includes(id);
+const targets={
+deadbug:"Buikspieren (core) · diepe rompspieren",
+bridge:"Bilspieren · hamstrings · buikspieren",
+bird:"Diepe buikspieren · bilspieren · schouders",
+row:"Brede rugspier · bovenrug · biceps",
+press:"Borstspieren · triceps · voorste schouders",
+march:"Buikspieren · schuine buikspieren · heupstabilisatoren",
+heel:"Diepe buikspieren · bekkenstabiliteit",
+curl:"Biceps · onderarmen",
+fallout:"Schuine buikspieren · diepe buikspieren",
+wall:"Borstspieren · triceps · schouders",
+hold:"Schuine buikspieren · diepe buikspieren · grip",
+sit:"Schouders · triceps · bovenrug"
+};
+const muscleMap={
+deadbug:"core",bridge:"glutes",bird:"core",row:"back",press:"chest",march:"core",heel:"core",curl:"arms",fallout:"core",wall:"chest",hold:"core",sit:"shoulders"
+};
+const pose={
+deadbug:"Middenrif/romp stabiel; tegenovergestelde arm en been bewegen.",
+bridge:"Heupen komen omhoog vanuit de bilspieren.",
+bird:"Tegenovergestelde arm en been strekken.",
+row:"Elleboog beweegt richting heup.",
+press:"Dumbbells worden recht omhoog geduwd.",
+march:"Gecontroleerd knieheffen zonder zijwaarts te leunen.",
+heel:"Hiel schuift rustig naar voren.",
+curl:"Elleboog buigt; bovenarm blijft dicht bij de romp.",
+fallout:"Eén knie opent rustig naar buiten.",
+wall:"Borst beweegt naar de muur en duwt terug.",
+hold:"Gewicht blijft naast het lichaam; romp blijft recht.",
+sit:"Dumbbells gaan gecontroleerd boven de schouders."
+};
+const human=(x,variant,group)=> {
+const armA=variant? "M0 48 Q-20 58 -17 82":"M0 48 Q-17 63 -23 78";
+const armB=variant? "M0 48 Q18 54 20 78":"M0 48 Q18 60 25 74";
+const legA=variant? "M-5 103 Q-20 120 -22 145":"M-5 103 Q-10 122 -12 145";
+const legB=variant? "M5 103 Q20 117 22 145":"M5 103 Q13 122 15 145";
+let highlights="";
+if(group==="core")highlights='<ellipse cx="0" cy="75" rx="11" ry="20" fill="'+orange+'" opacity=".95"/>';
+if(group==="glutes")highlights='<ellipse cx="-6" cy="101" rx="9" ry="7" fill="'+orange+'"/><ellipse cx="6" cy="101" rx="9" ry="7" fill="'+orange+'"/><path d="M-8 111L-17 128M8 111L17 128" stroke="'+orange+'" stroke-width="7" stroke-linecap="round"/>';
+if(group==="back")highlights='<path d="M-8 54L-14 83M8 54L14 83" stroke="'+orange+'" stroke-width="8" stroke-linecap="round"/><ellipse cx="0" cy="69" rx="8" ry="17" fill="'+orange+'"/>';
+if(group==="chest")highlights='<ellipse cx="-7" cy="59" rx="9" ry="8" fill="'+orange+'"/><ellipse cx="7" cy="59" rx="9" ry="8" fill="'+orange+'"/><path d="M-15 61L-20 79M15 61L20 79" stroke="'+orange+'" stroke-width="7" stroke-linecap="round"/>';
+if(group==="arms")highlights='<path d="M-12 58L-20 78M12 58L20 78" stroke="'+orange+'" stroke-width="8" stroke-linecap="round"/>';
+if(group==="shoulders")highlights='<circle cx="-13" cy="49" r="8" fill="'+orange+'"/><circle cx="13" cy="49" r="8" fill="'+orange+'"/><path d="M-12 55L-19 78M12 55L19 78" stroke="'+orange+'" stroke-width="7" stroke-linecap="round"/>';
+return '<g transform="translate('+x+',7)"><circle cx="0" cy="18" r="10" fill="'+pale+'"/><path d="M-7 31 Q0 27 7 31 L13 84 Q10 103 6 108 L-6 108 Q-10 99 -13 84Z" fill="'+blue+'" stroke="'+pale+'" stroke-width="1.5"/>'+highlights+'<path d="'+armA+'" transform="translate(-8,0)" stroke="'+blue+'" stroke-width="11" stroke-linecap="round" fill="none"/><path d="'+armB+'" transform="translate(8,0)" stroke="'+blue+'" stroke-width="11" stroke-linecap="round" fill="none"/><path d="'+legA+'" stroke="'+blue+'" stroke-width="13" stroke-linecap="round" fill="none"/><path d="'+legB+'" stroke="'+blue+'" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M-27 146H-8M8 146H27" stroke="'+pale+'" stroke-width="5" stroke-linecap="round"/></g>';
+};
+const group=muscleMap[id]||"core";
+const movement=pose[id]||"Beweeg rustig en gecontroleerd.";
+const x1=lying?68:66,x2=lying?165:166;
+return '<svg viewBox="0 0 360 178" role="img" aria-label="Menselijke oefenillustratie met spiergroepen"><defs><linearGradient id="bg'+id+'" x1="0" x2="1"><stop stop-color="#193653"/><stop offset="1" stop-color="#0b1a2b"/></linearGradient></defs><rect width="360" height="178" rx="13" fill="url(#bg'+id+')"/><path d="M18 151H224" stroke="#49647e" stroke-width="2"/>'+human(x1,0,group)+'<path d="M116 74L132 74M126 67L133 74L126 81" stroke="'+lime+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+human(x2,1,group)+'<path d="M239 16V160" stroke="#36536f" stroke-width="1.5"/><text x="250" y="19" fill="'+pale+'" font-size="10" font-weight="700">SPIERGROEPEN</text><g transform="translate(270,31)"><circle cx="0" cy="9" r="6" fill="'+pale+'"/><path d="M-5 17L-9 48L-5 68L5 68L9 48L5 17Z" fill="#8fa7bc" stroke="'+pale+'" stroke-width="1"/><path d="M-5 24L-13 42M5 24L13 42M-4 67L-9 91M4 67L9 91" stroke="#8fa7bc" stroke-width="6" stroke-linecap="round"/>'+ (group==="core"?'<ellipse cx="0" cy="42" rx="5" ry="12" fill="'+orange+'"/>':group==="glutes"?'<ellipse cx="-4" cy="62" rx="5" ry="4" fill="'+orange+'"/><ellipse cx="4" cy="62" rx="5" ry="4" fill="'+orange+'"/>':group==="back"?'<path d="M-5 25L-7 49M5 25L7 49" stroke="'+orange+'" stroke-width="6"/>':group==="chest"?'<ellipse cx="-4" cy="29" rx="5" ry="5" fill="'+orange+'"/><ellipse cx="4" cy="29" rx="5" ry="5" fill="'+orange+'"/>':group==="arms"?'<path d="M-10 30L-14 43M10 30L14 43" stroke="'+orange+'" stroke-width="6"/>':'<circle cx="-7" cy="21" r="5" fill="'+orange+'"/><circle cx="7" cy="21" r="5" fill="'+orange+'"/>')+'</g><rect x="250" y="135" width="8" height="8" rx="2" fill="'+orange+'"/><text x="263" y="142" fill="'+pale+'" font-size="9">actief</text><text x="42" y="168" fill="'+pale+'" font-size="9">START</text><text x="145" y="168" fill="'+pale+'" font-size="9">BEWEGING</text></svg>';
 }
-function card(e,i){return '<article class="exercise"><div class="art">'+drawing(e.art)+'</div><span class="tag">'+String(i+1).padStart(2,"0")+' · '+e.kind+'</span><h3>'+e.name+'</h3><div class="dose">'+e.dose+'</div><ol class="steps">'+e.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol></article>'}
+function card(e,i){return '<article class="exercise"><div class="art">'+drawing(e.id)+'</div><span class="tag">'+String(i+1).padStart(2,"0")+' · '+e.kind+'</span><h3>'+e.name+'</h3><div class="dose">'+e.dose+'</div><div class="muscles"><b>Getrainde spiergroepen:</b> '+({deadbug:"Buikspieren en diepe rompspieren",bridge:"Bilspieren, hamstrings en buikspieren",bird:"Diepe buikspieren, bilspieren en schouders",row:"Brede rugspier, bovenrug en biceps",press:"Borstspieren, triceps en voorste schouders",march:"Buikspieren, schuine buikspieren en heupstabilisatoren",heel:"Diepe buikspieren en bekkenstabiliteit",curl:"Biceps en onderarmen",fallout:"Schuine buikspieren en diepe buikspieren",wall:"Borstspieren, triceps en schouders",hold:"Schuine buikspieren, diepe buikspieren en grip",sit:"Schouders, triceps en bovenrug"}[e.id]||"Core en stabilisatiespieren")+'</div><ol class="steps">'+e.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol></article>'}
 document.getElementById("list").innerHTML=today.map(card).join("");
 let pos=0,left=40,tick=null;
 function begin(){pos=0;document.getElementById("home").style.display="none";document.getElementById("session").style.display="block";showCurrent()}

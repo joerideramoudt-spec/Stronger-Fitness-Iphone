@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1424"><link rel="manifest" href="manifest.webmanifest">
+<title>Stronger Fitness</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#13243a;--blue:#65b4ff;--lime:#b8f36b;--muted:#a8b8cb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#1b3b60,transparent 38%),var(--bg);color:#f4f7fc;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:520px;margin:auto;padding:28px 18px 50px}.brand{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:800}
+h1{font-size:36px;line-height:1.08;margin:16px 0 8px}.muted{color:var(--muted);line-height:1.5}
+.hero,.exercise{background:var(--panel);border:1px solid #29425e;border-radius:22px;padding:18px;margin:18px 0}
+.hero{background:linear-gradient(135deg,#1b3c61,#13243a)}.tag{color:var(--lime);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+h2{margin:9px 0;font-size:23px}.exercise h3{margin:0 0 6px}.exercise p{color:var(--muted);line-height:1.5}
+button{width:100%;border:0;border-radius:14px;padding:15px;background:var(--blue);color:#071321;font-weight:800;font-size:16px;margin-top:12px}
+button.secondary{background:#263c56;color:white;border:1px solid #3c5877}
+.row{display:flex;justify-content:space-between;gap:10px}.stat{background:#0b1a2c;padding:12px;border-radius:14px;flex:1}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:12px}
+#session{display:none}.timer{text-align:center;font-size:38px;font-weight:800;margin:20px}.steps{line-height:1.6;color:#d5dfeb;padding-left:22px}
+</style></head><body><main>
+<div class="brand">STRONGER · PERSONAL TRAINING</div>
+<section id="home"><h1>Kleine stappen.<br>Sterker worden.</h1><p class="muted">Een haalbare start met lichaamsgewicht en lichte dumbbells.</p>
+<div class="hero"><div class="tag">Training van vandaag</div><h2>Core & Full Body</h2><p class="muted">Rustig opbouwen · ongeveer 15 minuten · zonder bench</p>
+<div class="row"><div class="stat"><b>3</b><span>oefeningen</span></div><div class="stat"><b>15 min</b><span>richttijd</span></div></div><button onclick="start()">Start training</button></div>
+<div class="exercise"><h3>01 · Dead bug</h3><p>Core en stabiliteit · 2 sets van 6 per kant</p><p>Op je rug, armen omhoog en knieën boven je heupen. Beweeg langzaam één arm en het tegenovergestelde been. Houd je romp rustig.</p></div>
+<div class="exercise"><h3>02 · Dumbbell floor press</h3><p>Borst · 2 sets van 8 herhalingen</p><p>Lig op de vloer met gebogen knieën. Duw lichte dumbbells gecontroleerd omhoog en laat rustig zakken.</p></div>
+<div class="exercise"><h3>03 · Suitcase march</h3><p>Core en houding · 2 sets van 30 seconden per kant</p><p>Houd één lichte dumbbell naast je dij. Blijf rechtop en stap rustig ter plaatse. Wissel van hand.</p></div>
+<p class="muted">Kies lichte gewichten en beweeg gecontroleerd. Stop bij pijn of ongewone klachten. Dit is een eerste prototype, geen medisch trainingsadvies.</p>
+</section>
+<section id="session"><button class="secondary" onclick="home()">← Overzicht</button><div class="tag">Training</div><h2 id="name"></h2><p class="muted" id="dose"></p><ol class="steps" id="steps"></ol><div class="timer" id="timer">00:45</div><button onclick="next()" id="next">Volgende oefening</button></section>
+</main><script>
+const data=[
+["Dead bug","2 sets · 6 per kant",["Ga op je rug liggen met armen omhoog en knieën boven je heupen.","Span je buik licht aan en adem rustig door.","Strek langzaam één arm en het tegenovergestelde been.","Keer terug en wissel. Maak de beweging kleiner als je rug hol trekt."],45],
+["Dumbbell floor press","2 sets · 8 herhalingen",["Ga op je rug liggen met gebogen knieën en lichte dumbbells.","Houd je polsen recht en ellebogen dicht bij de vloer.","Duw de gewichten gecontroleerd omhoog.","Laat langzaam zakken."],60],
+["Suitcase march","2 sets · 30 seconden per kant",["Sta rechtop met één lichte dumbbell naast je dij.","Houd je romp recht en leun niet naar één kant.","Til afwisselend je knieën in een rustig tempo.","Wissel na 30 seconden van hand."],45]];
+let i=0,t=45,clock;
+function draw(){document.getElementById("name").textContent=(i+1)+" / 3 · "+data[i][0];document.getElementById("dose").textContent=data[i][1];document.getElementById("steps").innerHTML=data[i][2].map(x=>"<li>"+x+"</li>").join("");t=data[i][3];document.getElementById("timer").textContent="00:"+String(t).padStart(2,"0");document.getElementById("next").textContent=i===2?"Afronden":"Volgende oefening"}
+function start(){i=0;document.getElementById("home").style.display="none";document.getElementById("session").style.display="block";draw();clearInterval(clock);clock=setInterval(()=>{if(t>0){t--;document.getElementById("timer").textContent="00:"+String(t).padStart(2,"0")}},1000)}
+function next(){if(i<2){i++;draw()}else{clearInterval(clock);document.getElementById("name").textContent="Mooi gewerkt!";document.getElementById("dose").textContent="Je voorbeeldtraining is afgerond.";document.getElementById("steps").innerHTML="<li>Neem rustig de tijd om te herstellen.</li>";document.getElementById("timer").textContent="✓";document.getElementById("next").textContent="Terug naar overzicht";document.getElementById("next").onclick=home}}
+function home(){clearInterval(clock);document.getElementById("session").style.display="none";document.getElementById("home").style.display="block";document.getElementById("next").onclick=next}
+</script></body></html>

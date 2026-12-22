@@ -14,7 +14,10 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .hero{background:linear-gradient(140deg,#1b3c60,#10243c);border:1px solid #355779;border-radius:24px;padding:20px;margin:20px 0}
 .hero h2{font-size:25px;margin:8px 0}.stats{display:flex;gap:10px;margin:15px 0}.stat{flex:1;background:#0c1b2d;border-radius:14px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
 button{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:850;background:var(--blue);color:#071321;margin-top:10px;cursor:pointer}
-button.secondary{background:#1d334e;border:1px solid #3c5b7a;color:var(--text)}button:disabled{opacity:.45}
+button.secondary{background:#1d334e;border:1px solid #3c5b7a;color:var(--text)}
+.goal-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.goal-buttons button{width:100%;min-width:0;margin:0;padding:12px 5px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;white-space:normal;overflow-wrap:anywhere;font-size:13px}
+button:disabled{opacity:.45}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:25px 0 10px}.sectionhead h3{font-size:18px;margin:0}
 .exercise{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px 0}
 .art{height:auto;aspect-ratio:4.5;border-radius:15px;background:#0b1a2c;margin-bottom:13px;overflow:hidden;position:relative}.art .photo{width:100%;height:100%;background-image:url("./exercise-atlas.jpg");background-repeat:no-repeat;background-size:100% 300%;}.art .photo.one{background-position:center top}.art .photo.two{background-position:center center}.art .photo.three{background-position:center bottom}.muscles{font-size:12px;line-height:1.45;color:#d4e4f5;background:#0b1a2b;border:1px solid #294563;border-radius:11px;padding:9px 11px;margin:9px 0 12px}.muscles b{color:#baf477}.exercise h3{margin:7px 0}.dose{font-size:12px;color:var(--lime);margin:5px 0 9px}.steps{padding-left:20px;color:#d0dbea;font-size:14px;line-height:1.55}.steps li{padding:2px 0}
@@ -37,10 +40,10 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
  <div class="eyebrow">VOEDING · OP JOUW DOEL</div>
  <h2 style="margin:8px 0">Kies jouw voedingsdoel</h2>
  <p class="muted">Wissel wanneer je wilt. Geen verboden voedingsmiddelen en geen crashdieet.</p>
- <div class="stats" style="flex-wrap:wrap">
-  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('loss')">Vetverlies</button>
-  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('gain')">Spieropbouw</button>
-  <button class="secondary" style="flex:1;min-width:28%" onclick="showFood('maintain')">Onderhoud</button>
+ <div class="goal-buttons" aria-label="Kies voedingsdoel">
+  <button class="secondary" onclick="showFood('loss')">Vetverlies</button>
+  <button class="secondary" onclick="showFood('gain')">Spieropbouw</button>
+  <button class="secondary" onclick="showFood('maintain')">Onderhoud</button>
  </div>
  <div id="foodplan" class="muscles" aria-live="polite">
   <b>Vetverlies</b><p>Een klein, haalbaar energietekort. Eet voldoende eiwitten en groenten en behoud normale porties.</p>

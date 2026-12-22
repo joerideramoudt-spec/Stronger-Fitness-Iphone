@@ -63,7 +63,7 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 <div class="bar"><span id="progress"></span></div><div id="current"></div>
 <div class="timer" id="clock">00:40</div>
 <button id="next" onclick="advance()">Volgende oefening</button>
-<button class="secondary" onclick="pauseTimer()">Pauzeer timer</button>
+<button class="secondary" id="pauseBtn" onclick="pauseTimer()">Pauzeer timer</button>
 </section>
 <footer>STRONGER · TRAIN OP JE EIGEN TEMPO</footer>
 </main>
@@ -121,8 +121,9 @@ renderRecipes();
 
 let pos=0,setNo=1,left=40,tick=null;
 function begin(){pos=0;setNo=1;["home","nutritionPage","recipesPage"].forEach(function(id){document.getElementById(id).classList.remove("active")});document.querySelector(".mainnav").style.display="none";document.getElementById("session").style.display="block";document.getElementById("next").onclick=advance;showCurrent()}
-function showCurrent(){const e=today[pos];left=e.seconds;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0");document.getElementById("current").innerHTML='<div class="eyebrow">OEFENING '+(pos+1)+' VAN '+today.length+' · SET '+setNo+' VAN 2</div>'+card(e,pos);document.getElementById("progress").style.width=((pos*2+(setNo-1))/(today.length*2)*100)+"%";document.getElementById("next").textContent=setNo===1?"Volgende set":"Volgende oefening";clearInterval(tick);tick=setInterval(function(){if(left>0){left--;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0")}else{clearInterval(tick)}},1000)}
+function showCurrent(){const e=today[pos];left=e.seconds;paused=false;document.getElementById("pauseBtn").textContent="Pauzeer timer";document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0");document.getElementById("current").innerHTML='<div class="eyebrow">OEFENING '+(pos+1)+' VAN '+today.length+' · SET '+setNo+' VAN 2</div>'+card(e,pos);document.getElementById("progress").style.width=((pos*2+(setNo-1))/(today.length*2)*100)+"%";document.getElementById("next").textContent=setNo===1?"Volgende set":"Volgende oefening";clearInterval(tick);tick=setInterval(function(){if(left>0){left--;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0")}else{clearInterval(tick)}},1000)}
 function advance(){if(setNo===1){setNo=2;showCurrent()}else if(pos<today.length-1){pos++;setNo=1;showCurrent()}else{clearInterval(tick);document.getElementById("current").innerHTML='<article class="exercise"><h2>Training afgerond!</h2><p>Goed gewerkt. Neem rustig herstel en noteer hoe je je voelt.</p></article>';document.getElementById("clock").textContent="✓";document.getElementById("next").textContent="Terug naar vandaag";document.getElementById("next").onclick=home}}
-function pauseTimer(){clearInterval(tick);document.getElementById("clock").textContent="Gepauzeerd"}
-function home(){clearInterval(tick);document.getElementById("session").style.display="none";document.querySelector(".mainnav").style.display="grid";showPage("training");document.getElementById("next").onclick=advance}
+let paused=false;
+function pauseTimer(){if(tick){clearInterval(tick);tick=null;paused=true;document.getElementById("clock").textContent="Gepauzeerd";document.getElementById("pauseBtn").textContent="Hervat timer";}else if(paused){paused=false;document.getElementById("pauseBtn").textContent="Pauzeer timer";tick=setInterval(function(){if(left>0){left--;document.getElementById("clock").textContent="00:"+String(left).padStart(2,"0")}else{clearInterval(tick);tick=null}},1000);}}
+function home(){clearInterval(tick);tick=null;paused=false;document.getElementById("pauseBtn").textContent="Pauzeer timer";document.getElementById("session").style.display="none";document.querySelector(".mainnav").style.display="grid";showPage("training");document.getElementById("next").onclick=advance}
 </script></body></html>

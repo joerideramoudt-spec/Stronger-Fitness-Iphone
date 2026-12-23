@@ -41,7 +41,7 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 /* Held op het startscherm */
 .hero-avatar-card{display:flex;align-items:center;gap:16px;margin:18px 0;padding:16px;border:1px solid rgba(186,244,119,.22);border-radius:22px;background:linear-gradient(135deg,rgba(186,244,119,.10),rgba(255,255,255,.025));overflow:hidden}
 .hero-avatar-art{width:112px;height:132px;flex:0 0 112px;display:grid;place-items:center;position:relative;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(186,244,119,.22),transparent 68%)}
-.hero-avatar-art svg{width:100px;height:120px;overflow:visible;animation:heroIdle 3s ease-in-out infinite;filter:drop-shadow(0 7px 12px rgba(186,244,119,.18))}
+.hero-avatar-art svg{width:100px;height:132px;overflow:visible;animation:heroIdle 3s ease-in-out infinite;filter:drop-shadow(0 7px 12px rgba(80,145,230,.24))}
 .hero-avatar-copy{min-width:0;flex:1}
 .hero-avatar-copy h3{font-size:19px;margin:4px 0}
 .hero-avatar-copy p{margin:4px 0}
@@ -51,7 +51,7 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 .hero-avatar-art.stage-3{background:radial-gradient(circle at 50% 45%,rgba(190,145,255,.32),transparent 68%)}
 .hero-avatar-art.stage-4{background:radial-gradient(circle at 50% 45%,rgba(255,202,112,.34),transparent 68%)}
 .hero-avatar-art.stage-3 svg,.hero-avatar-art.stage-4 svg{filter:drop-shadow(0 0 12px rgba(186,244,119,.38))}
-@keyframes heroIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes heroIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.hero-avatar-art svg{animation:none}.hero-avatar-meter span{transition:none}}
 @media(max-width:390px){.hero-avatar-card{gap:10px;padding:12px}.hero-avatar-art{width:88px;flex-basis:88px}.hero-avatar-art svg{width:84px}}
 
@@ -68,17 +68,23 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 <button onclick="begin()">Start training →</button></div>
 <article class="hero-avatar-card" aria-label="Jouw held en voortgang">
 <div class="hero-avatar-art stage-1" id="heroAvatarArt">
-<svg viewBox="0 0 100 120" role="img" aria-label="Jouw groeiende fitnessheld">
-<defs><linearGradient id="heroSuit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efffcf"/><stop offset="1" stop-color="#8ccf58"/></linearGradient></defs>
-<circle cx="50" cy="22" r="13" fill="#f0c6a2"/>
-<path d="M37 20 Q38 5 52 8 Q64 9 64 22 Q57 15 49 16 Q43 19 37 20" fill="#26332a"/>
-<path d="M36 42 Q50 34 64 42 L70 73 Q50 81 30 73Z" fill="url(#heroSuit)" stroke="#d9ffad" stroke-width="2"/>
-<path d="M37 46 L22 67 M63 46 L78 67" fill="none" stroke="#f0c6a2" stroke-width="8" stroke-linecap="round"/>
-<path d="M42 74 L39 105 M58 74 L61 105" fill="none" stroke="#dce6df" stroke-width="10" stroke-linecap="round"/>
-<path d="M31 108 L43 108 M57 108 L69 108" stroke="#8ccf58" stroke-width="7" stroke-linecap="round"/>
-<path d="M45 22 Q50 25 55 22" fill="none" stroke="#6c4537" stroke-width="1.5" stroke-linecap="round"/>
-<g id="heroCape" opacity="0"><path d="M36 43 L19 87 L37 78 L46 48Z" fill="#8b73cf" opacity=".9"/></g>
-<g id="heroStar" opacity="0"><path d="M78 12 L81 20 L89 23 L81 26 L78 34 L75 26 L67 23 L75 20Z" fill="#efffcf"/></g>
+<svg viewBox="0 0 100 140" role="img" aria-label="Animeheld van Stronger Fitness">
+<defs><linearGradient id="heroSuit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39465a"/><stop offset="1" stop-color="#111a2a"/></linearGradient><linearGradient id="heroSkin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd5b4"/><stop offset="1" stop-color="#d99572"/></linearGradient></defs>
+<g id="heroCape" opacity="0"><path d="M32 48 Q17 54 9 116 L35 103 L47 58 M68 48 Q84 57 93 116 L66 103 L53 58" fill="#dce8f7" stroke="#657c9b" stroke-width="2.2" stroke-linejoin="round"/></g>
+<path d="M35 31 Q28 11 43 8 L48 2 L53 9 Q67 5 70 25 L64 39 L37 39Z" fill="#202b3b" stroke="#0a101b" stroke-width="2"/>
+<path d="M37 24 L29 18 L39 18 L34 10 L47 16 L53 7 L57 16 L69 12 L64 24Z" fill="#202b3b" stroke="#0a101b" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M37 22 Q50 14 64 22 L62 39 Q59 49 50 50 Q40 48 37 39Z" fill="url(#heroSkin)" stroke="#7d4d40" stroke-width="1.5"/>
+<path d="M40 31 L46 32 M55 32 L61 30" stroke="#252b35" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M47 41 Q51 43 55 40" fill="none" stroke="#8c5147" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M39 48 Q29 48 24 57 L18 77 Q26 84 35 78 L40 65 L40 92 Q50 98 60 92 L60 65 L66 78 Q76 84 82 76 L75 56 Q69 48 61 48 L57 54 L43 54Z" fill="url(#heroSuit)" stroke="#080f1a" stroke-width="2" stroke-linejoin="round"/>
+<path d="M43 55 Q50 62 57 55 M50 56 L50 88" fill="none" stroke="#9bb4d4" stroke-width="1.5"/>
+<path d="M28 56 Q22 63 16 79 Q13 87 19 90 Q25 91 29 82 L37 67" fill="none" stroke="url(#heroSkin)" stroke-width="8" stroke-linecap="round"/>
+<path d="M72 56 Q78 63 84 79 Q87 87 81 90 Q75 91 71 82 L63 67" fill="none" stroke="url(#heroSkin)" stroke-width="8" stroke-linecap="round"/>
+<path d="M19 89 L15 96 M81 89 L85 96" stroke="#263247" stroke-width="8" stroke-linecap="round"/>
+<path d="M41 91 L39 119 L34 130 M59 91 L61 119 L66 130" fill="none" stroke="#202b3b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 132 L41 132 M59 132 L72 132" stroke="#9bb4d4" stroke-width="6" stroke-linecap="round"/>
+<path d="M42 73 Q50 77 58 73" fill="none" stroke="#647c9c" stroke-width="1.5"/>
+<g id="heroStar" opacity="0"><path d="M79 12 L82 20 L90 23 L82 26 L79 34 L76 26 L68 23 L76 20Z" fill="#efffcf"/></g>
 </svg></div>
 <div class="hero-avatar-copy"><div class="eyebrow">JOUW HELD</div><h3 id="heroAvatarName">Beginner</h3><p class="muted" id="heroAvatarProgress">Level 1 · klaar voor je eerste stap</p><div class="hero-avatar-meter"><span id="heroAvatarBar"></span></div><p class="muted" id="heroAvatarXP" style="font-size:12px">0 XP · 100 XP tot de volgende level</p></div>
 </article>

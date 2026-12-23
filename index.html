@@ -37,6 +37,24 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 .rpg-xp-pop{position:fixed;z-index:9999;left:50%;top:42%;pointer-events:none;color:var(--lime);font-size:30px;font-weight:950;text-shadow:0 3px 18px rgba(186,244,119,.5);animation:rpgFloat 1.7s ease-out forwards}
 @media(prefers-reduced-motion:reduce){#rpgPage .hero,#rpgPage #rpgProgress,#rpgPage .tag.rpg-new,.rpg-xp-pop{animation:none!important}}
 
+
+/* Held op het startscherm */
+.hero-avatar-card{display:flex;align-items:center;gap:16px;margin:18px 0;padding:16px;border:1px solid rgba(186,244,119,.22);border-radius:22px;background:linear-gradient(135deg,rgba(186,244,119,.10),rgba(255,255,255,.025));overflow:hidden}
+.hero-avatar-art{width:112px;height:132px;flex:0 0 112px;display:grid;place-items:center;position:relative;border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(186,244,119,.22),transparent 68%)}
+.hero-avatar-art svg{width:100px;height:120px;overflow:visible;animation:heroIdle 3s ease-in-out infinite;filter:drop-shadow(0 7px 12px rgba(186,244,119,.18))}
+.hero-avatar-copy{min-width:0;flex:1}
+.hero-avatar-copy h3{font-size:19px;margin:4px 0}
+.hero-avatar-copy p{margin:4px 0}
+.hero-avatar-meter{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px}
+.hero-avatar-meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),#efffcf);border-radius:99px;transition:width .7s ease}
+.hero-avatar-art.stage-2{background:radial-gradient(circle at 50% 45%,rgba(117,202,255,.28),transparent 68%)}
+.hero-avatar-art.stage-3{background:radial-gradient(circle at 50% 45%,rgba(190,145,255,.32),transparent 68%)}
+.hero-avatar-art.stage-4{background:radial-gradient(circle at 50% 45%,rgba(255,202,112,.34),transparent 68%)}
+.hero-avatar-art.stage-3 svg,.hero-avatar-art.stage-4 svg{filter:drop-shadow(0 0 12px rgba(186,244,119,.38))}
+@keyframes heroIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.hero-avatar-art svg{animation:none}.hero-avatar-meter span{transition:none}}
+@media(max-width:390px){.hero-avatar-card{gap:10px;padding:12px}.hero-avatar-art{width:88px;flex-basis:88px}.hero-avatar-art svg{width:84px}}
+
 </style></head>
 <body><main class="app">
 <header><div class="brand">STRONGER · PERSONAL TRAINING</div><div class="pill">JOUW TEMPO</div></header>
@@ -48,6 +66,22 @@ footer{text-align:center;color:#70839b;font-size:11px;margin:25px 0 5px}
 <div class="hero"><div class="eyebrow" id="daylabel">DAGTRAINING</div><h2 id="title">Core & kracht</h2><p class="muted" id="summary">Rustig opbouwen · ongeveer 12 minuten</p>
 <div class="stats"><div class="stat"><b id="count">3</b><span>oefeningen</span></div><div class="stat"><b>10–15 min</b><span>richttijd</span></div></div>
 <button onclick="begin()">Start training →</button></div>
+<article class="hero-avatar-card" aria-label="Jouw held en voortgang">
+<div class="hero-avatar-art stage-1" id="heroAvatarArt">
+<svg viewBox="0 0 100 120" role="img" aria-label="Jouw groeiende fitnessheld">
+<defs><linearGradient id="heroSuit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efffcf"/><stop offset="1" stop-color="#8ccf58"/></linearGradient></defs>
+<circle cx="50" cy="22" r="13" fill="#f0c6a2"/>
+<path d="M37 20 Q38 5 52 8 Q64 9 64 22 Q57 15 49 16 Q43 19 37 20" fill="#26332a"/>
+<path d="M36 42 Q50 34 64 42 L70 73 Q50 81 30 73Z" fill="url(#heroSuit)" stroke="#d9ffad" stroke-width="2"/>
+<path d="M37 46 L22 67 M63 46 L78 67" fill="none" stroke="#f0c6a2" stroke-width="8" stroke-linecap="round"/>
+<path d="M42 74 L39 105 M58 74 L61 105" fill="none" stroke="#dce6df" stroke-width="10" stroke-linecap="round"/>
+<path d="M31 108 L43 108 M57 108 L69 108" stroke="#8ccf58" stroke-width="7" stroke-linecap="round"/>
+<path d="M45 22 Q50 25 55 22" fill="none" stroke="#6c4537" stroke-width="1.5" stroke-linecap="round"/>
+<g id="heroCape" opacity="0"><path d="M36 43 L19 87 L37 78 L46 48Z" fill="#8b73cf" opacity=".9"/></g>
+<g id="heroStar" opacity="0"><path d="M78 12 L81 20 L89 23 L81 26 L78 34 L75 26 L67 23 L75 20Z" fill="#efffcf"/></g>
+</svg></div>
+<div class="hero-avatar-copy"><div class="eyebrow">JOUW HELD</div><h3 id="heroAvatarName">Beginner</h3><p class="muted" id="heroAvatarProgress">Level 1 · klaar voor je eerste stap</p><div class="hero-avatar-meter"><span id="heroAvatarBar"></span></div><p class="muted" id="heroAvatarXP" style="font-size:12px">0 XP · 100 XP tot de volgende level</p></div>
+</article>
 <div class="sectionhead"><h3>Oefeningen van vandaag</h3><span class="muted" id="date"></span></div>
 <div id="list"></div> 
 
@@ -221,8 +255,9 @@ function resumeTimer(){if(!paused)return;startClock();}
 
 function readRPG(){try{const v=JSON.parse(localStorage.getItem("strongerRPG")||"null");return v&&typeof v.xp==="number"?v:{xp:0,runs:0,badges:[]};}catch(e){return {xp:0,runs:0,badges:[]};}}
 function writeRPG(v){try{localStorage.setItem("strongerRPG",JSON.stringify(v));}catch(e){console.warn("RPG-voortgang opslaan mislukt",e);}}
-function awardRPGXP(){const v=readRPG();v.xp+=50;v.runs+=1;const milestones=[{n:1,name:"Eerste avontuur",icon:"🌱"},{n:5,name:"Vaste stap",icon:"🛡️"},{n:10,name:"Doorzetter",icon:"🏅"}];let earned=[];milestones.forEach(m=>{if(v.runs>=m.n&&!v.badges.includes(m.name)){v.badges.push(m.name);earned.push(m.name);}});writeRPG(v);showRPGReward(earned);}
+function awardRPGXP(){const v=readRPG();v.xp+=50;v.runs+=1;const milestones=[{n:1,name:"Eerste avontuur",icon:"🌱"},{n:5,name:"Vaste stap",icon:"🛡️"},{n:10,name:"Doorzetter",icon:"🏅"}];let earned=[];milestones.forEach(m=>{if(v.runs>=m.n&&!v.badges.includes(m.name)){v.badges.push(m.name);earned.push(m.name);}});writeRPG(v);renderHeroAvatar();showRPGReward(earned);}
 function showRPGReward(badges){const pop=document.createElement("div");pop.className="rpg-xp-pop";pop.textContent="+50 XP ✨";document.body.appendChild(pop);setTimeout(()=>pop.remove(),1800);if(badges.length){const note=document.createElement("div");note.className="rpg-xp-pop";note.style.top="50%";note.textContent="🏅 Badge verdiend: "+badges.join(", ");document.body.appendChild(note);setTimeout(()=>note.remove(),2200);}}
+function renderHeroAvatar(){const v=readRPG(),level=Math.floor(v.xp/100)+1,within=v.xp%100,stage=Math.min(4,Math.floor((level-1)/2)+1),names=["Beginner","Verkenner","Veteraan","Meester","Legende"],art=document.getElementById("heroAvatarArt");if(!art)return;art.className="hero-avatar-art stage-"+stage;document.getElementById("heroAvatarName").textContent=names[Math.min(names.length-1,Math.floor((level-1)/3))];document.getElementById("heroAvatarProgress").textContent="Level "+level+" · "+(v.runs===0?"klaar voor je eerste stap":v.runs+" trainingen voltooid");document.getElementById("heroAvatarBar").style.width=within+"%";document.getElementById("heroAvatarXP").textContent=v.xp+" XP · "+(100-within)+" XP tot de volgende level";document.getElementById("heroCape").setAttribute("opacity",stage>=3?"1":"0");document.getElementById("heroStar").setAttribute("opacity",stage>=4?"1":"0");}
 function renderRPG(){const v=readRPG(),level=Math.floor(v.xp/100)+1,within=v.xp%100,names=["Beginner","Verkenner","Veteraan","Meester","Legende"];document.getElementById("rpgLevel").textContent=level;document.getElementById("rpgRank").textContent=names[Math.min(names.length-1,Math.floor((level-1)/3))];document.getElementById("rpgXP").textContent=v.xp+" XP";document.getElementById("rpgRuns").textContent=v.runs;document.getElementById("rpgProgress").style.width=within+"%";document.getElementById("rpgNext").textContent=(100-within)+" XP tot level "+(level+1);document.getElementById("rpgQuestProgress").textContent=Math.min(v.runs,1)+" van 1 trainingen voltooid";document.getElementById("rpgQuestTitle").textContent=v.runs?"Missie voltooid — blijf op jouw tempo":"Eerste stappen";document.getElementById("rpgQuestText").textContent=v.runs?"Je hebt je eerste training afgerond. Kies een volgende training wanneer dat goed voelt.":"Rond één training volledig af. Rustig en comfortabel is precies goed.";document.getElementById("rpgBadges").innerHTML=v.badges.length?v.badges.map(x=>'<span class="tag rpg-new" style="display:inline-block;margin:4px">🏅 '+escapeHTML(x)+'</span>').join(""):"Je eerste badge wacht op je: rond één training volledig af.";}
-function home(){clearInterval(tick);tick=null;paused=false;document.getElementById("session").style.display="none";document.querySelector(".mainnav").style.display="grid";showPage("training");document.getElementById("next").onclick=advance;}
+function home(){clearInterval(tick);tick=null;paused=false;document.getElementById("session").style.display="none";document.querySelector(".mainnav").style.display="grid";showPage("training");document.getElementById("next").onclick=advance;renderHeroAvatar();}
 </script></body></html>

@@ -215,10 +215,13 @@ document.getElementById("daylabel").textContent="DAG "+((day%7)+1)+" · "+dateTe
 document.getElementById("date").textContent=dateText;
 document.getElementById("summary").textContent="Rustig opbouwen · "+today.length+" oefeningen · ongeveer "+(today.length===3?"10–15":"15–20")+" minuten";document.getElementById("count").textContent=today.length;
 function drawing(id){
-const guide={deadbug:{slug:"dead-bug",alt:"Dead Bug: rugligging, tegenovergestelde arm en been gecontroleerd uitstrekken"},bridge:{slug:"glute-bridge",alt:"Glute Bridge: rugligging met gebogen knieën en heupen omhoog"},row:{slug:"one-arm-dumbbell-row",alt:"One-Arm Dumbbell Row: voorovergebogen met steun op een bankje en dumbbell naar de heup trekken"}};
+const guide={bridge:{slug:"glute-bridge",alt:"Glute Bridge: rugligging met gebogen knieën en heupen omhoog"},row:{slug:"one-arm-dumbbell-row",alt:"Dumbbell Row: voorovergebogen met één hand gesteund en dumbbell naar de heup trekken"}};
 if(guide[id]){
-const g=guide[id],base="https://cdn.jsdelivr.net/npm/@bryllim/workout-guide@1.0.0/assets/"+g.slug+"/";
-return '<div class="wg-frames" data-exercise="'+id+'" role="group" aria-label="'+g.alt+'">'+[1,2,3].map(function(n){return '<img src="'+base+'frame-'+n+'.svg" alt="'+g.alt+' — beeld '+n+' van 3" loading="eager" decoding="async" onerror="this.parentElement.classList.add(\'fallback\')">' }).join("")+'</div>';
+const g=guide[id],base="./assets/exercises/"+g.slug+"/";
+return '<div class="wg-frames" data-exercise="'+id+'" role="group" aria-label="'+g.alt+'">'+[1,2,3].map(function(n){return '<img src="'+base+'frame-'+n+'.svg" alt="'+g.alt+' — beeld '+n+' van 3" loading="eager" decoding="async">' }).join("")+'</div>';
+}
+if(id==="deadbug"){
+return '<div class="wg-frames" data-exercise="deadbug" role="group" aria-label="Dead Bug: tegenovergestelde arm en been uitstrekken"><img src="https://cdn.jsdelivr.net/npm/@bryllim/workout-guide@1.0.0/assets/dead-bug/frame-1.svg" alt="Dead Bug — startpositie" loading="eager"><img src="https://cdn.jsdelivr.net/npm/@bryllim/workout-guide@1.0.0/assets/dead-bug/frame-2.svg" alt="Dead Bug — tegenovergestelde arm en been uitstrekken" loading="eager"><img src="https://cdn.jsdelivr.net/npm/@bryllim/workout-guide@1.0.0/assets/dead-bug/frame-3.svg" alt="Dead Bug — terugkeer" loading="eager"></div>';
 }
 const row=(id==="heel"||id==="fallout"||id==="bird")?"one":(id==="press"||id==="wall")?"two":"three";
 return '<div class="photo '+row+'" role="img" aria-label="Oefendemonstratie"></div>';
